@@ -34,7 +34,8 @@ public class JobCreationTransactionService {
                 payload,
                 scheduledAt,
                 maxAttempts,
-                idempotencyKey
+                idempotencyKey,
+                jobRepository.databaseNow()
         );
 
         // Force SQL execution here so uniqueness violations occur

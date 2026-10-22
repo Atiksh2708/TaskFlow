@@ -64,7 +64,7 @@ public class JobCompletionService {
             long delaySeconds =
                     retryPolicy.calculateRetryDelay(job.getAttemptCount());
 
-            job.scheduleRetry(safeError, delaySeconds);
+            job.scheduleRetry(safeError, delaySeconds, jobRepository.databaseNow());
         }
     }
 
