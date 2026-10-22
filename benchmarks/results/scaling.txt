@@ -1,0 +1,38 @@
+# platform: openjdk version "21.0.12.1" 2026-08-18 LTS; postgres 16.15 in Docker; 2026-10-22
+sleep0ms processes=1 threads=1 rep=1 | FAILED:
+    ERROR:  deadlock detected
+    DETAIL:  Process 3251 waits for AccessExclusiveLock on relation 49441 of database 49425; blocked by process 3236.
+    Process 3236 waits for AccessShareLock on relation 49466 of database 49425; blocked by process 3251.
+    HINT:  See server log for query details.
+sleep0ms processes=1 threads=1 rep=2 | jobs=3000 succeeded=3000 dead=0 | steady throughput=90.7 jobs/s | wall=33.91 s attempts=3000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=1 rep=3 | jobs=3000 succeeded=3000 dead=0 | steady throughput=89.1 jobs/s | wall=34.63 s attempts=3000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=2 rep=1 | jobs=5000 succeeded=5000 dead=0 | steady throughput=185.7 jobs/s | wall=27.92 s attempts=5000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=2 rep=2 | jobs=5000 succeeded=5000 dead=0 | steady throughput=181.8 jobs/s | wall=28.57 s attempts=5000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=2 rep=3 | jobs=5000 succeeded=5000 dead=0 | steady throughput=188.1 jobs/s | wall=27.55 s attempts=5000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=4 rep=1 | jobs=10000 succeeded=10000 dead=0 | steady throughput=314.7 jobs/s | wall=33.14 s attempts=10000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=4 rep=2 | jobs=10000 succeeded=10000 dead=0 | steady throughput=312.3 jobs/s | wall=33.18 s attempts=10000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=4 rep=3 | jobs=10000 succeeded=10000 dead=0 | steady throughput=312.3 jobs/s | wall=33.19 s attempts=10000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=8 rep=1 | jobs=20000 succeeded=20000 dead=0 | steady throughput=544.9 jobs/s | wall=38.94 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=8 rep=2 | jobs=20000 succeeded=20000 dead=0 | steady throughput=520.7 jobs/s | wall=40.81 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=8 rep=3 | jobs=20000 succeeded=20000 dead=0 | steady throughput=527.9 jobs/s | wall=40.57 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=16 rep=1 | jobs=20000 succeeded=20000 dead=0 | steady throughput=760.1 jobs/s | wall=27.61 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=16 rep=2 | jobs=20000 succeeded=20000 dead=0 | steady throughput=766.7 jobs/s | wall=27.53 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=1 threads=16 rep=3 | jobs=20000 succeeded=20000 dead=0 | steady throughput=750.0 jobs/s | wall=28.07 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=2 threads=8 rep=1 | jobs=20000 succeeded=20000 dead=0 | steady throughput=749.8 jobs/s | wall=28.77 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=2 threads=8 rep=2 | jobs=20000 succeeded=20000 dead=0 | steady throughput=738.8 jobs/s | wall=30.30 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep0ms processes=2 threads=8 rep=3 | jobs=20000 succeeded=20000 dead=0 | steady throughput=758.2 jobs/s | wall=28.56 s attempts=20000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=1 rep=1 | jobs=1000 succeeded=1000 dead=0 | steady throughput=31.4 jobs/s | wall=32.33 s attempts=1000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=1 rep=2 | jobs=1000 succeeded=1000 dead=0 | steady throughput=31.6 jobs/s | wall=32.11 s attempts=1000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=1 rep=3 | jobs=1000 succeeded=1000 dead=0 | steady throughput=31.2 jobs/s | wall=32.48 s attempts=1000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=4 rep=1 | jobs=4000 succeeded=4000 dead=0 | steady throughput=126.5 jobs/s | wall=32.14 s attempts=4000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=4 rep=2 | jobs=4000 succeeded=4000 dead=0 | steady throughput=127.2 jobs/s | wall=32.08 s attempts=4000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=4 rep=3 | jobs=4000 succeeded=4000 dead=0 | steady throughput=127.0 jobs/s | wall=32.01 s attempts=4000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=16 rep=1 | jobs=10000 succeeded=10000 dead=0 | steady throughput=445.6 jobs/s | wall=23.51 s attempts=10000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=16 rep=2 | jobs=10000 succeeded=10000 dead=0 | steady throughput=448.1 jobs/s | wall=23.43 s attempts=10000 | jobs with >1 attempt=0 | max attempts on one job=1 
+sleep10ms processes=1 threads=16 rep=3 | jobs=10000 succeeded=10000 dead=0 | steady throughput=440.2 jobs/s | wall=23.90 s attempts=10000 | jobs with >1 attempt=0 | max attempts on one job=1 
+# Note: the FAILED rep above was the benchmark harness, not TaskFlow: drain.sh ran
+# TRUNCATE (ACCESS EXCLUSIVE lock) after starting workers and deadlocked with their
+# idle claim queries. Fixed by truncating before workers start; rerun of that config:
+sleep0ms processes=1 threads=1 rerun=1 | jobs=3000 succeeded=3000 dead=0 | steady throughput=88.3 jobs/s | wall=35.30 s attempts=3000 | jobs with >1 attempt=0 | max attempts on one job=1
+sleep0ms processes=1 threads=1 rerun=2 | jobs=3000 succeeded=3000 dead=0 | steady throughput=88.1 jobs/s | wall=35.26 s attempts=3000 | jobs with >1 attempt=0 | max attempts on one job=1
+sleep0ms processes=1 threads=1 rerun=3 | jobs=3000 succeeded=3000 dead=0 | steady throughput=87.8 jobs/s | wall=35.24 s attempts=3000 | jobs with >1 attempt=0 | max attempts on one job=1

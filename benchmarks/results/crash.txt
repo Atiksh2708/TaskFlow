@@ -1,0 +1,18 @@
+--- crash run 1
+killed worker 1 at 2026-10-22 17:54:09.820192+00 with 9 job(s) RUNNING across both workers
+jobs=20000 succeeded=20000 dead_lettered=0 attempts=20006 | jobs run more than once=6
+kill -> leases recovered: 5.8 s (lease 5 s, scans every 1 s) | kill -> re-runs done: 6.4 s | kill -> all done: 43.1 s
+failed attempts by reason: Worker lease expired before job completion
+survivor log: Recovered 6 expired job lease(s)
+--- crash run 2
+killed worker 1 at 2026-10-22 17:55:07.467415+00 with 9 job(s) RUNNING across both workers
+jobs=20000 succeeded=20000 dead_lettered=0 attempts=20007 | jobs run more than once=7
+kill -> leases recovered: 5.6 s (lease 5 s, scans every 1 s) | kill -> re-runs done: 7.1 s | kill -> all done: 47.0 s
+failed attempts by reason: Worker lease expired before job completion
+survivor log: Recovered 7 expired job lease(s)
+--- crash run 3
+killed worker 1 at 2026-10-22 17:56:10.253936+00 with 10 job(s) RUNNING across both workers
+jobs=20000 succeeded=20000 dead_lettered=0 attempts=20005 | jobs run more than once=5
+kill -> leases recovered: 5.5 s (lease 5 s, scans every 1 s) | kill -> re-runs done: 7.0 s | kill -> all done: 46.3 s
+failed attempts by reason: Worker lease expired before job completion
+survivor log: Recovered 5 expired job lease(s)

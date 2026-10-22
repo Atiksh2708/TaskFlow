@@ -1,0 +1,23 @@
+# Before the database-clock fix (commit ebbf204..afb8170 code). Same setup as e2e.txt.
+# Rates 100/250/500 with the default 500 ms idle poll:
+--- rate=100/s
+{ scenario:submit }..........: med=5.97ms p(95)=8.98ms  p(99)=11.11ms max=22.81ms
+submitted=4476 succeeded=4476 attempts=4476 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=109.3 p95=693.5 p99=806.3 max=977.8 | queue wait p50=101.1 p99=794.6
+--- rate=250/s
+{ scenario:submit }..........: med=7.39ms p(95)=11.72ms p(99)=14.18ms max=27.88ms
+submitted=11004 succeeded=11004 attempts=11004 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=111.5 p95=658.2 p99=737.9 max=814.0 | queue wait p50=103.7 p99=727.1
+--- rate=500/s
+{ scenario:submit }..........: med=10.08ms p(95)=18.07ms p(99)=27.91ms max=83.28ms
+submitted=21640 succeeded=21640 attempts=21640 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=8819.0 p95=9464.3 p99=9494.3 max=9543.8 | queue wait p50=8804.7 p99=9478.2
+# Poll interval experiment at 250/s (still before the clock fix):
+--- rate=250/s, poll-interval-ms=500
+{ scenario:submit }..........: med=7.2ms  p(95)=11.57ms  p(99)=16.67ms max=68.87ms
+submitted=10794 succeeded=10794 attempts=10794 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=164.5 p95=677.7 p99=716.1 max=749.8 | queue wait p50=154.7 p99=706.3
+--- rate=250/s, poll-interval-ms=50
+{ scenario:submit }..........: med=7.07ms p(95)=10.24ms  p(99)=12.39ms max=25.17ms
+submitted=10801 succeeded=10801 attempts=10801 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=97.4 p95=639.2 p99=678.5 max=701.0 | queue wait p50=87.1 p99=670.5

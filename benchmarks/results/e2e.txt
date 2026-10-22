@@ -1,0 +1,30 @@
+--- rate=100/s: 15 s warm-up + 30 s measured; API + 2 workers x 8 threads; SLEEP 0 ms jobs; poll 500 ms
+{ scenario:submit }..........: med=6.44ms p(95)=10.26ms p(99)=13.56ms max=49.97ms
+{ scenario:submit }..........: 0.00%  0 out of 3001
+submitted=4426 succeeded=4426 attempts=4426 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=36.8 p95=113.8 p99=139.3 max=176.0 | queue wait p50=29.0 p99=130.9
+--- rate=250/s: 15 s warm-up + 30 s measured; API + 2 workers x 8 threads; SLEEP 0 ms jobs; poll 500 ms
+{ scenario:submit }..........: med=6.83ms p(95)=11.07ms  p(99)=14.97ms max=28.05ms
+{ scenario:submit }..........: 0.00%  0 out of 7500
+submitted=10851 succeeded=10851 attempts=10851 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=35.2 p95=99.3 p99=244.8 max=355.1 | queue wait p50=26.0 p99=228.1
+--- rate=500/s: 15 s warm-up + 30 s measured; API + 2 workers x 8 threads; SLEEP 0 ms jobs; poll 500 ms
+{ scenario:submit }..........: med=10.84ms p(95)=22.57ms  p(99)=40.88ms max=104.6ms
+{ scenario:submit }..........: 0.00%  0 out of 15001
+submitted=21333 succeeded=21333 attempts=21333 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=10439.5 p95=10563.6 p99=10593.3 max=10614.7 | queue wait p50=10425.4 p99=10579.3
+--- rate=250/s; poll 50 ms
+{ scenario:submit }..........: med=7.46ms p(95)=11.33ms  p(99)=14.07ms max=43.81ms
+{ scenario:submit }..........: 0.00%  0 out of 7501
+submitted=10865 succeeded=10865 attempts=10865 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=20.4 p95=29.3 p99=38.5 max=63.6 | queue wait p50=11.2 p99=23.2
+--- rate=350/s; poll 50 ms
+{ scenario:submit }..........: med=7.97ms p(95)=15.16ms  p(99)=27.08ms max=54.81ms
+{ scenario:submit }..........: 0.00%  0 out of 10501
+submitted=14820 succeeded=14820 attempts=14820 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=20.5 p95=945.3 p99=1447.4 max=1571.0 | queue wait p50=11.0 p99=1433.4
+--- rate=400/s; poll 50 ms
+{ scenario:submit }..........: med=8.56ms  p(95)=15.37ms  p(99)=20.59ms max=71.05ms
+{ scenario:submit }..........: 0.00%  0 out of 12000
+submitted=17039 succeeded=17039 attempts=17039 jobs_with_retries=0
+measured window (after warm-up), enqueue-to-completion ms: p50=22.2 p95=2609.5 p99=2969.8 max=3083.2 | queue wait p50=12.1 p99=2954.5
