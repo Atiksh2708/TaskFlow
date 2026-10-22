@@ -100,25 +100,25 @@ public class JobCompletionService {
 
         if (job.getStatus() != Job.Status.RUNNING
                 || !"RUNNING".equals(attempt.getStatus())) {
-            throw new IllegalStateException(
+            throw new LeaseLostException(
                     "Job and attempt must both be RUNNING"
             );
         }
 
         if (job.getAttemptCount() != attemptNumber) {
-            throw new IllegalStateException(
+            throw new LeaseLostException(
                     "Attempt number is no longer current"
             );
         }
 
         if (!workerId.equals(job.getWorkerId())) {
-            throw new IllegalStateException(
+            throw new LeaseLostException(
                     "Worker no longer owns this job"
             );
         }
 
         if (!jobRepository.hasValidLease(job.getId(), workerId, attemptNumber)) {
-            throw new IllegalStateException(
+            throw new LeaseLostException(
                     "Worker lease has expired or is no longer valid"
             );
         }
