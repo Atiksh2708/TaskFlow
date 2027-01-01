@@ -90,6 +90,13 @@ public class Job {
         // Required by JPA.
     }
 
+    /**
+     * @param databaseNow the database clock's current time. available_at is
+     *                    compared against the database clock when claiming, so
+     *                    it must not come from this JVM's clock (skew delays
+     *                    jobs by the skew). created_at/updated_at are audit
+     *                    timestamps and use the application clock.
+     */
     public Job(
             UUID id,
             UUID userId,
@@ -97,7 +104,8 @@ public class Job {
             JsonNode payload,
             Instant scheduledAt,
             int maxAttempts,
-            String idempotencyKey
+            String idempotencyKey,
+            Instant databaseNow
     ) {
         this.id = id;
         this.userId = userId;
@@ -106,10 +114,10 @@ public class Job {
         this.scheduledAt = scheduledAt;
         this.availableAt = scheduledAt != null
                 ? scheduledAt
-                : Instant.now();
+                : databaseNow;
         this.idempotencyKey = idempotencyKey;
         this.status = scheduledAt != null
-                && scheduledAt.isAfter(Instant.now())
+                && scheduledAt.isAfter(databaseNow)
                 ? Status.SCHEDULED
                 : Status.QUEUED;
         this.attemptCount = 0;
@@ -214,7 +222,8 @@ public class Job {
         this.workerId = null;
         this.leaseExpiresAt = null;
     }
-    public void scheduleRetry(String errorMessage, long delaySeconds) {
+    /** @param databaseNow the database clock's current time (see the constructor). */
+    public void scheduleRetry(String errorMessage, long delaySeconds, Instant databaseNow) {
         if (status != Status.RUNNING) {
             throw new IllegalStateException(
                     "Cannot schedule retry from status " + status
@@ -228,7 +237,7 @@ public class Job {
 
         status = Status.RETRY_WAIT;
         lastError = errorMessage;
-        availableAt = Instant.now().plusSeconds(delaySeconds);
+        availableAt = databaseNow.plusSeconds(delaySeconds);
         updatedAt = Instant.now();
         this.workerId = null;
         this.leaseExpiresAt = null;

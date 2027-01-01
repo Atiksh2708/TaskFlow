@@ -47,5 +47,12 @@ management:
 taskflow:
   worker:
     enabled: true
-    poll-interval-ms: 500
+    concurrency: 4                 # worker threads per process
+    poll-interval-ms: 500          # wait only when no job is available
     recovery-interval-ms: 5000
+    lease-seconds: 30
+    heartbeat-interval-ms: 10000   # renew well inside the lease; 0 disables
+    shutdown-timeout-ms: 30000     # let in-flight jobs finish on shutdown
+  retry:
+    base-delay-seconds: 5          # backoff: base * 2^(attempt-1), capped
+    max-delay-seconds: 300

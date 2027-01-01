@@ -56,7 +56,7 @@ public class JobRecoveryService {
             long delaySeconds =
                     retryPolicy.calculateRetryDelay(job.getAttemptCount());
 
-            job.scheduleRetry(errorMessage, delaySeconds);
+            job.scheduleRetry(errorMessage, delaySeconds, jobRepository.databaseNow());
         }
 
         return true;

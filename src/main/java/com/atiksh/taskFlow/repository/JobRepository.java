@@ -74,7 +74,7 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
     @Modifying
     @Query(value = """
         UPDATE jobs
-        SET lease_expires_at = clock_timestamp() + INTERVAL '30 seconds',
+        SET lease_expires_at = clock_timestamp() + (:leaseSeconds * INTERVAL '1 second'),
             updated_at = clock_timestamp()
         WHERE id = :jobId
           AND status = 'RUNNING'
@@ -85,12 +85,23 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
     int renewLease(
             @Param("jobId") UUID jobId,
             @Param("workerId") String workerId,
-            @Param("attemptNumber") int attemptNumber
+            @Param("attemptNumber") int attemptNumber,
+            @Param("leaseSeconds") long leaseSeconds
     );
+
+    /**
+     * The database clock. Every scheduling decision (available_at, leases) is
+     * compared against it in SQL, so times that feed those decisions must come
+     * from it too: application clocks can be skewed from the database's.
+     */
+    @Query(value = "SELECT clock_timestamp()", nativeQuery = true)
+    Instant databaseNow();
+
+    /** Lease expiry from the database clock, like every other lease check. */
     @Query(value = """
-        SELECT CURRENT_TIMESTAMP + INTERVAL '30 seconds'
+        SELECT clock_timestamp() + (:leaseSeconds * INTERVAL '1 second')
         """, nativeQuery = true)
-    Instant newLeaseExpiry();
+    Instant newLeaseExpiry(@Param("leaseSeconds") long leaseSeconds);
 
     @Query(value = """
         SELECT *
